@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:unwindowed:knowledge-base:entry:1",
+  "title": "unwindowed knowledge-base document",
+  "description": "Root document for hardware or software compatibility YAML files.",
+  "type": "object",
+  "required": ["kind", "version", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "type": "string",
+      "enum": ["cpu", "gpu", "wifi", "laptop", "software"]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entries": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entry" }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": ["id", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "example": { "type": "boolean" },
+        "vendor": { "type": "string" },
+        "model": { "type": "string" },
+        "sku": { "type": "string" },
+        "category": {
+          "type": "string",
+          "enum": ["office", "browser", "game", "creative", "other"]
+        },
+        "windows": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "notes": { "type": "string" },
+            "status": {
+              "type": "string",
+              "enum": ["works", "partial", "broken", "unknown", "not-applicable"]
+            }
+          }
+        },
+        "linux": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": ["works", "partial", "broken", "unknown", "not-applicable"]
+            },
+            "distros": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "driver": { "type": "string" },
+            "notes": { "type": "string" }
+          }
+        },
+        "components": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "cpu": { "type": "string" },
+            "igpu": { "type": "string" },
+            "dgpu": { "type": "string" },
+            "wifi": { "type": "string" },
+            "ram_gb": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "verified": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "sources": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 1
+        },
+        "notes": { "type": "string" },
+        "related_solutions": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "example": { "const": true } },
+            "required": ["example"]
+          },
+          "then": {},
+          "else": {
+            "required": ["sources", "verified"]
+          }
+        }
+      ]
+    }
+  }
+}

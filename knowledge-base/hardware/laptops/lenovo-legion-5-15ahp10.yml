@@ -1,0 +1,34 @@
+kind: laptop
+version: 1
+description: Verified hardware for Lenovo Legion 5 15AHP10.
+entries:
+  - id: lenovo-legion-5-15ahp10
+    name: Lenovo Legion 5 15AHP10
+    vendor: Lenovo
+    model: Legion 5 15AHP10
+    sku: "83M0"
+    components:
+      cpu: AMD Ryzen 7 260 w/ Radeon 780M Graphics
+      igpu: AMD Radeon 780M (HawkPoint1)
+      dgpu: NVIDIA GeForce RTX 5060 Max-Q / Mobile (GB206M)
+      wifi: Realtek RTL8852BE PCIe 802.11ax
+      ram_gb: 16
+    linux:
+      status: works
+      distros:
+        - Ubuntu 26.04.1 LTS (kernel 7.0)
+      driver: nvidia-driver-595-open (package present; hybrid AMD iGPU + NVIDIA dGPU)
+      notes: >-
+        Stock Legion firmware holds both fans near 1800 rpm until the machine is
+        hot; see solutions/hardware/lenovo-legion-fans. NVIDIA proprietary open
+        driver package 595 is installed on the verified host.
+    verified: "2026-11-09"
+    sources:
+      - "tested on the reference laptop (Lenovo Legion 5 15AHP10 / 83M0) on 2026-11-09"
+      - "DMI product_version=Legion 5 15AHP10; product_name=83M0"
+      - "lscpu Model name: AMD Ryzen 7 260 w/ Radeon 780M Graphics"
+      - "lspci NVIDIA GB206M GeForce RTX 5060 Max-Q / Mobile; AMD/ATI HawkPoint1"
+      - "lspci Realtek RTL8852BE PCIe 802.11ax"
+    related_solutions:
+      - solutions/hardware/lenovo-legion-fans
+      - solutions/hardware/nvidia-hybrid

@@ -1,0 +1,47 @@
+name: Software gap
+description: Report a Windows app gap on Linux (verified only)
+title: "[software] "
+labels: ["software"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe a real gap you hit. Do not submit guessed workarounds as fact.
+  - type: input
+    id: windows-app
+    attributes:
+      label: Windows application
+      placeholder: Microsoft Excel
+    validations:
+      required: true
+  - type: input
+    id: linux-attempt
+    attributes:
+      label: Linux alternative tried
+      placeholder: LibreOffice Calc 25.x
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity for your workflow
+      options:
+        - blocker
+        - painful
+        - minor
+        - nice-to-have
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: What specifically fails or is missing
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Steps, screenshots, or version numbers
+    validations:
+      required: true

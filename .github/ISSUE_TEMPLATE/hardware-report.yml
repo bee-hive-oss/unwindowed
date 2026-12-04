@@ -1,0 +1,56 @@
+name: Hardware report
+description: Report verified hardware behavior under Linux
+title: "[hardware] "
+labels: ["hardware"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only report what you actually tested. Leave unknown fields blank.
+  - type: input
+    id: device
+    attributes:
+      label: Device
+      description: Vendor, model, and SKU if known
+      placeholder: Lenovo Legion 5 15AHP10 (83M0)
+    validations:
+      required: true
+  - type: input
+    id: distro
+    attributes:
+      label: Linux distro and kernel
+      placeholder: Ubuntu 26.04.1, kernel 7.0.0-43-generic
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Overall Linux status
+      options:
+        - works
+        - partial
+        - broken
+        - unknown
+    validations:
+      required: true
+  - type: textarea
+    id: components
+    attributes:
+      label: Components observed
+      description: CPU, iGPU, dGPU, Wi-Fi, etc., with exact names from the OS
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Commands, logs, or photos of lspci/lscpu output (no secrets)
+    validations:
+      required: true
+  - type: input
+    id: tested-on
+    attributes:
+      label: Tested on (date)
+      placeholder: "2026-11-09"
+    validations:
+      required: true

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+scanner/output/
+*.json.bak
+.cache/
+
+# Scanner output: personal hardware inventories must never be committed.
+inventory-*.json
+scanner/examples/my-inventory*.json

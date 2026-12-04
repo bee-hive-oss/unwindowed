@@ -1,0 +1,11 @@
+[Unit]
+Description=Lenovo Legion fan curve
+After=multi-user.target
+
+[Service]
+ExecStart=/usr/local/bin/legion-fan-curve.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

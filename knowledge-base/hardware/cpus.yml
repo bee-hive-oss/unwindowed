@@ -1,0 +1,4 @@
+kind: cpu
+version: 1
+description: CPU compatibility notes. Empty until individually verified.
+entries: []

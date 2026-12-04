@@ -1,0 +1,7 @@
+# Python style for scripts/ (ruff). The Cursor hook code under .cursor/ is private agent setup
+# that does not ship in the public copy, so it is not linted here.
+line-length = 100
+extend-exclude = [".cursor"]
+
+[lint]
+select = ["E", "F", "I", "UP", "B"]

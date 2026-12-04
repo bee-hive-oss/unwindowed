@@ -1,0 +1,4 @@
+kind: wifi
+version: 1
+description: Wi-Fi adapter compatibility notes. Empty until individually verified.
+entries: []

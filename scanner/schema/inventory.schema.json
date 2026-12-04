@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:unwindowed:scanner:inventory:2",
+  "title": "unwindowed scanner inventory (schemaVersion 2)",
+  "description": "Output of scanner/Collect-Inventory.ps1. Privacy rule: no personal or identifying information, ever. Every object rejects unknown fields, so a new field needs a schema change, and scripts/check-scanner-privacy.py rejects identifier field names.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "collector",
+    "collectorNote",
+    "collectedAtUtc",
+    "system",
+    "os",
+    "cpu",
+    "gpus",
+    "networkAdapters",
+    "disks",
+    "installedApps"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "collector": {
+      "type": "string"
+    },
+    "collectorNote": {
+      "type": "string"
+    },
+    "example": {
+      "type": "boolean"
+    },
+    "collectedAtUtc": {
+      "type": "string"
+    },
+    "system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Manufacturer",
+        "Model",
+        "SystemType",
+        "TotalPhysicalMemoryBytes",
+        "FirmwareManufacturer",
+        "FirmwareVersion"
+      ],
+      "properties": {
+        "Manufacturer": {
+          "type": "string"
+        },
+        "Model": {
+          "type": "string"
+        },
+        "SystemType": {
+          "type": "string"
+        },
+        "TotalPhysicalMemoryBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "FirmwareManufacturer": {
+          "type": "string"
+        },
+        "FirmwareVersion": {
+          "type": "string"
+        }
+      }
+    },
+    "os": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Caption",
+        "Version",
+        "BuildNumber",
+        "Architecture",
+        "PowerShell"
+      ],
+      "properties": {
+        "Caption": {
+          "type": "string"
+        },
+        "Version": {
+          "type": "string"
+        },
+        "BuildNumber": {
+          "type": "string"
+        },
+        "Architecture": {
+          "type": "string"
+        },
+        "PowerShell": {
+          "type": "string"
+        }
+      }
+    },
+    "cpu": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "Name",
+        "Manufacturer",
+        "NumberOfCores",
+        "NumberOfLogicalProcessors",
+        "MaxClockSpeedMHz"
+      ],
+      "properties": {
+        "Name": {
+          "type": "string"
+        },
+        "Manufacturer": {
+          "type": "string"
+        },
+        "NumberOfCores": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "NumberOfLogicalProcessors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "MaxClockSpeedMHz": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "gpus": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "Name",
+          "AdapterRAM",
+          "DriverVersion",
+          "VideoProcessor"
+        ],
+        "properties": {
+          "Name": {
+            "type": "string"
+          },
+          "AdapterRAM": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "DriverVersion": {
+            "type": "string"
+          },
+          "VideoProcessor": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "networkAdapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "Name",
+          "Manufacturer",
+          "AdapterType"
+        ],
+        "properties": {
+          "Name": {
+            "type": "string"
+          },
+          "Manufacturer": {
+            "type": "string"
+          },
+          "AdapterType": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "disks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "Model",
+          "InterfaceType",
+          "MediaType",
+          "SizeBytes"
+        ],
+        "properties": {
+          "Model": {
+            "type": "string"
+          },
+          "InterfaceType": {
+            "type": "string"
+          },
+          "MediaType": {
+            "type": "string"
+          },
+          "SizeBytes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "installedApps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "Name",
+          "Version",
+          "Publisher"
+        ],
+        "properties": {
+          "Name": {
+            "type": "string"
+          },
+          "Version": {
+            "type": "string"
+          },
+          "Publisher": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

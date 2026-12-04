@@ -1,0 +1,4 @@
+kind: gpu
+version: 1
+description: GPU compatibility notes. Empty until individually verified.
+entries: []
