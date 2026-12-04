@@ -1,5 +1,5 @@
 #!/bin/sh
-# Single entry point for unwindowed proofs on the laptop (Forgejo). Needs no ci/shared submodule.
+# Single entry point for unwindowed proofs. Needs no ci/shared submodule.
 #
 # Runs, in order, the four suites below from ci/config.toml, and enforces the exact
 # counts that file declares (nothing is hardcoded here):

@@ -1,0 +1,79 @@
+# unwindowed: data only. Commands live here; the logic lives in ci/shared/check.sh.
+repo = "unwindowed"
+tools = ["python", "pwsh"]
+docs_tools = []                # docs-only runs need no tools (the docs suites are shared builtins)
+python_venv = "plain"
+timeout_minutes = 15
+# Decision (d), Nov 19, 2026: keep the manual "Run workflow" button on GitHub (full run), as the old CI had it.
+manual_trigger = true
+
+setup = [
+  "pip install --no-deps -r ci/python.lock",
+  "pwsh -NoLogo -NoProfile -Command \"if (-not (Get-Module -ListAvailable PSScriptAnalyzer | Where-Object Version -eq '1.25.0')) { Set-PSRepository -Name PSGallery -InstallationPolicy Trusted; Install-Module -Name PSScriptAnalyzer -RequiredVersion 1.25.0 -Scope CurrentUser -Force -SkipPublisherCheck }; if (-not (Get-Module -ListAvailable PSScriptAnalyzer | Where-Object Version -eq '1.25.0')) { throw 'PSScriptAnalyzer 1.25.0 is not available' }\"",
+]
+
+docs = ["**/*.md", "docs/**", "**/*.png", "**/*.jpg", "**/*.jpeg", "**/*.gif", "**/*.svg", "**/*.webp", "LICENSE"]
+full_on = ["ci/**", ".gitmodules", ".python-version", ".pwsh-version", "requirements-ci.txt", ".yamllint.yaml",
+           ".github/workflows/**"]
+
+[switches]
+# Decision (c), Nov 19, 2026: yamllint --strict, so warnings fail (main already passes it).
+yamllint_strict = true
+
+[cache]
+key_files = ["ci/python.lock", ".python-version", ".pwsh-version"]
+dirs = ["PIP_CACHE_DIR"]
+
+# Shared builtins: run on every change, docs-only too.
+[[suite]]
+name = "ci-guard"
+always = true
+docs = true
+builtin = "ci-guard"
+paths = [".githooks/**", ".cursor/**", ".github/CODEOWNERS"]
+
+# Also covers the files that have no tests of their own (engine notes, report template, solution scripts).
+[[suite]]
+name = "secret-scan"
+always = true
+docs = true
+builtin = "secret-scan"
+paths = ["engine/**", "reports/**", "solutions/**", ".gitignore", ".gitleaksignore", ".github/PULL_REQUEST_TEMPLATE.md"]
+
+[[suite]]
+name = "actionlint"
+always = true
+docs = true
+builtin = "actionlint"
+
+[[suite]]
+name = "commit-identity"
+always = true
+docs = true
+builtin = "commit-identity"
+
+[[suite]]
+name = "knowledge-base"
+paths = ["knowledge-base/**", "scripts/validate-knowledge-base.py"]
+run = "python scripts/validate-knowledge-base.py"
+expect = [{ match = "^OK: knowledge-base/", count = 8 }, { match = "^PASSED: 8 file\\(s\\)$", count = 1 }]
+
+[[suite]]
+name = "yaml-lint"
+paths = ["knowledge-base/**", ".github/ISSUE_TEMPLATE/**"]
+run = """yamllint -c .yamllint.yaml --list-files knowledge-base .github/ISSUE_TEMPLATE | sed 's/^/yaml file: /' \
+ && yamllint -c .yamllint.yaml $([ "$CI_SWITCH_YAMLLINT_STRICT" = 1 ] && echo --strict) knowledge-base .github/ISSUE_TEMPLATE"""
+expect = [{ match = "^yaml file: ", count = 12 }]
+
+[[suite]]
+name = "scanner-lint"
+paths = ["scanner/**", "scripts/lint-scanner.ps1"]
+run = "pwsh -NoLogo -NoProfile -File ./scripts/lint-scanner.ps1"
+expect = [{ match = "^Analyzing .*\\.ps1$", count = 1 }, { match = "^PSScriptAnalyzer passed with zero warnings/errors\\.$", count = 1 }]
+
+# Scanner privacy guard (PR #13): the scanner never records personal or identifying information.
+[[suite]]
+name = "scanner-privacy"
+paths = ["scanner/**", "scripts/check-scanner-privacy.py"]
+run = "python scripts/check-scanner-privacy.py"
+expect = [{ match = "^PASSED: scanner privacy check$", count = 1 }]
