@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "collector": "unwindowed/scanner/Collect-Inventory.ps1",
+  "collectorNote": "EXAMPLE DATA ONLY — not from a real machine; do not treat as compatibility evidence",
+  "example": true,
+  "collectedAtUtc": "2026-01-01T00:00:00.0000000Z",
+  "host": {
+    "ComputerName": "EXAMPLE-PC",
+    "UserName": "example",
+    "OS": "Microsoft Windows NT 10.0.19045.0",
+    "PowerShell": "7.5.4"
+  },
+  "cpu": {
+    "Name": "Example CPU @ 0.00 GHz",
+    "Manufacturer": "Example",
+    "NumberOfCores": 0,
+    "NumberOfLogicalProcessors": 0,
+    "MaxClockSpeedMHz": 0
+  },
+  "gpus": [
+    {
+      "Name": "Example GPU",
+      "AdapterRAM": 0,
+      "DriverVersion": "0.0.0.0",
+      "VideoProcessor": "Example"
+    }
+  ],
+  "networkAdapters": [],
+  "disks": [],
+  "installedApps": []
+}

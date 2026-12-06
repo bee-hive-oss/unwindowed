@@ -1,0 +1,3 @@
+# unwindowed repo index: the one per-repo settings file, read from main.
+[publish]
+github = "bee-hive-oss/unwindowed"
