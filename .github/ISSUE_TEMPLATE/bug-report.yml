@@ -1,0 +1,49 @@
+name: Bug report
+description: Bug in the scanner, schema, CI, docs, or a solution script
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bugs in tooling or published solutions. For hardware/software compatibility, use the other forms.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - scanner
+        - knowledge-base
+        - engine
+        - reports
+        - solutions
+        - ci
+        - docs
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: OS, PowerShell, commit SHA if known
+    validations:
+      required: true
