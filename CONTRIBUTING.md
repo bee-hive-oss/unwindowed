@@ -13,15 +13,15 @@ Thanks for helping. This project only ships **verified** compatibility data and 
 
 ## Pull requests
 
-- Use the PR template.
+- Describe the change and why it is correct in the PR description. This repository has no PR template.
 - One concern per PR when practical.
 - CI on your exact head SHA must be green before merge.
 
 ## Issue reports
 
-Use the issue forms:
+This repository has no issue forms. Open a plain issue and say which kind of report it is:
 
-- Hardware report
-- Software gap
-- Bug report
+- Hardware report: the machine, the component, and what you observed
+- Software gap: the Windows app, the Linux alternative you tried, and what is missing
+- Bug report: what you did, what you expected, and what happened
 

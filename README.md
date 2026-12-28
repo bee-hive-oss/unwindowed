@@ -2,7 +2,11 @@
 
 Bridge the gap between a Windows PC and a Linux desktop you can actually live on.
 
-**Status:** private scaffold (GPL-3.0). Intended to go public once the inventory scanner, knowledge base, and first solutions are solid.
+unwindowed is a public Bee Hive OSS project ([beehive-oss.pages.dev](https://beehive-oss.pages.dev)).
+
+**Status:** public and early (v0.1.0, not a finished release). The inventory scanner and knowledge base are in the tree, but the scoring engine and polished reports are not ready yet. Empty knowledge-base lists mean "not verified yet," not "unsupported."
+
+License: [GNU General Public License v3.0](LICENSE) (GPL-3.0).
 
 ## Goals
 
@@ -21,7 +25,7 @@ Bridge the gap between a Windows PC and a Linux desktop you can actually live on
 | `reports/` | HTML report template |
 | `solutions/` | Installable / documented fixes |
 | `docs/` | Architecture notes |
-| `.github/` | Issue forms, PR template, CI |
+| `.github/` | Not in this repository (no issue forms or PR template here) |
 
 ## How to use (today)
 

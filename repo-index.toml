@@ -1,3 +1,6 @@
 # unwindowed repo index: the one per-repo settings file, read from main.
 [publish]
 github = "bee-hive-oss/unwindowed"
+
+[tests]
+command = "./check.sh"            # the test command, run by the pickup gate and Honeypot on Levo
