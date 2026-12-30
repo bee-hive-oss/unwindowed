@@ -25,7 +25,7 @@ License: [GNU General Public License v3.0](LICENSE) (GPL-3.0).
 | `reports/` | HTML report template |
 | `solutions/` | Installable / documented fixes |
 | `docs/` | Architecture notes |
-| `.github/` | Not in this repository (no issue forms or PR template here) |
+| `.github/` | Bug report form (GitHub only) |
 
 ## How to use (today)
 
