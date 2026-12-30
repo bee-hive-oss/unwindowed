@@ -73,6 +73,8 @@ function Get-DiskInventory {
 }
 
 function Get-InstalledAppsInventory {
+    # Many uninstall keys lack DisplayName, DisplayVersion, Publisher or InstallDate.
+    Set-StrictMode -Off
     $paths = @(
         'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*',
         'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*',
