@@ -12,13 +12,23 @@
     Optional path for the JSON file. Defaults to inventory-<timestamp>.json
     in the current directory.
 
+.PARAMETER Redact
+    Replace the computer name, user name, MAC addresses, connection names, and
+    disk serial numbers, so the file can be attached to a public report.
+
 .EXAMPLE
     pwsh -File .\Collect-Inventory.ps1 -OutputPath .\my-inventory.json
+
+.EXAMPLE
+    pwsh -File .\Collect-Inventory.ps1 -Redact -OutputPath .\public-inventory.json
 #>
 [CmdletBinding()]
 param(
     [Parameter()]
-    [string]$OutputPath
+    [string]$OutputPath,
+
+    [Parameter()]
+    [switch]$Redact
 )
 
 Set-StrictMode -Version Latest
@@ -126,6 +136,17 @@ if (-not $OutputPath) {
 }
 
 $document = Get-InventoryDocument
+if ($Redact) {
+    $document.host.ComputerName = 'redacted'
+    $document.host.UserName = 'redacted'
+    foreach ($adapter in $document.networkAdapters) {
+        $adapter.MacAddress = 'redacted'
+        $adapter.NetConnectionID = 'redacted'
+    }
+    foreach ($disk in $document.disks) {
+        $disk.SerialNumber = 'redacted'
+    }
+}
 $json = $document | ConvertTo-Json -Depth 6
 $fullPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputPath)
 $dir = Split-Path -Parent $fullPath

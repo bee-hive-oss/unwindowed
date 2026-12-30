@@ -17,6 +17,8 @@ pwsh -File .\Collect-Inventory.ps1 -OutputPath .\examples\my-inventory.json
 powershell -File .\Collect-Inventory.ps1 -OutputPath .\examples\my-inventory.json
 ```
 
+Add `-Redact` before you share the file. It removes the computer name, user name, MAC addresses, connection names, and disk serial numbers. The list of installed apps stays, so read it once before you post it.
+
 Omitting `-OutputPath` writes `inventory-<timestamp>.json` in the current directory.
 
 ## What it collects (v0)
