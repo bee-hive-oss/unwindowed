@@ -129,8 +129,7 @@ $document = Get-InventoryDocument
 $json = $document | ConvertTo-Json -Depth 6
 $fullPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputPath)
 $dir = Split-Path -Parent $fullPath
-if ($dir -and -not (Test-Path -Path $dir)) {
-    New-Item -ItemType Directory -Path $dir -Force | Out-Null
-}
-Set-Content -Path $fullPath -Value $json -Encoding utf8
+# Set-Content reads [ ] in a path as a wildcard and adds a BOM in Windows PowerShell 5.1.
+[void][System.IO.Directory]::CreateDirectory($dir)
+[System.IO.File]::WriteAllText($fullPath, $json)
 Write-Output ("Wrote inventory to {0}" -f $fullPath)
