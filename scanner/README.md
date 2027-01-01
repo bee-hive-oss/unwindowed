@@ -6,15 +6,16 @@ Windows-side inventory collector. **This is a v0 starter**, not a finished produ
 
 - PowerShell 7 (preferred) or Windows PowerShell 5.1
 - Run locally on the Windows machine you want to inventory
+- Windows blocks downloaded scripts by default; `-ExecutionPolicy Bypass` allows this one run and changes no setting
 
 ## Usage
 
 ```powershell
 # PowerShell 7
-pwsh -File .\Collect-Inventory.ps1 -OutputPath .\examples\my-inventory.json
+pwsh -ExecutionPolicy Bypass -File .\Collect-Inventory.ps1 -OutputPath .\output\my-inventory.json
 
 # Windows PowerShell 5.1
-powershell -File .\Collect-Inventory.ps1 -OutputPath .\examples\my-inventory.json
+powershell -ExecutionPolicy Bypass -File .\Collect-Inventory.ps1 -OutputPath .\output\my-inventory.json
 ```
 
 Omitting `-OutputPath` writes `inventory-<timestamp>.json` in the current directory.
