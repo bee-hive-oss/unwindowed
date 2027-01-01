@@ -2,7 +2,7 @@
 
 Bridge the gap between a Windows PC and a Linux desktop you can actually live on.
 
-unwindowed is a public Bee Hive OSS project ([beehive-oss.pages.dev](https://beehive-oss.pages.dev)).
+unwindowed is a public Bee Hive OSS project ([beehiveoss.org](https://beehiveoss.org)).
 
 **Status:** public and early (v0.1.0, not a finished release). The inventory scanner and knowledge base are in the tree, but the scoring engine and polished reports are not ready yet. Empty knowledge-base lists mean "not verified yet," not "unsupported."
 
