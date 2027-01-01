@@ -14,7 +14,7 @@ entries: []        # list of entry objects
 ## Entry rules
 
 - `id` is lowercase kebab-case.
-- Real entries **must** include `verified` (YYYY-MM-DD) and at least one `sources` string.
+- Real entries **must** include `verified` (`"YYYY-MM-DD"` with quotes, or YAML turns it into a date) and at least one `sources` string.
 - Placeholder or demo rows set `example: true` and must not be treated as compatibility proof.
 - Empty `entries: []` means “nothing verified yet”, not “everything fails”.
 

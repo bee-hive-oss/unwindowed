@@ -28,7 +28,7 @@ def iter_yaml_files() -> list[Path]:
 
 def main() -> int:
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
-    validator = Draft202012Validator(schema)
+    validator = Draft202012Validator(schema, format_checker=Draft202012Validator.FORMAT_CHECKER)
     files = iter_yaml_files()
     if not files:
         print("ERROR: no knowledge-base YAML files found", file=sys.stderr)
