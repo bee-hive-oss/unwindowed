@@ -12,7 +12,7 @@ Windows PC --scanner--> inventory.json --engine--> score + gaps --reports--> HTM
 1. **scanner/** runs on Windows, writes JSON only.
 2. **knowledge-base/** holds verified YAML (schema-enforced). Empty means unknown, not broken.
 3. **engine/** (not implemented) will match inventory to the knowledge base.
-4. **reports/** renders the result; `template.html` is a stub.
+4. **reports/** renders the result; `template.html` holds the design with EXAMPLE rows until the engine fills it.
 5. **solutions/** ships installable fixes with explicit risks.
 
 ## Honesty rules

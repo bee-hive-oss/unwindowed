@@ -2,30 +2,139 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- App names come from the registry of someone else's PC. Escape every value;
+       this policy keeps scripts from running if one slips through. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
   <title>unwindowed compatibility report (template)</title>
   <style>
-    body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 52rem; }
-    .example { color: #888; font-style: italic; }
+    /* Bahnschrift ships with Windows, where most people open this report. */
+    :root {
+      color-scheme: light;
+      --desk: #dfe6ea; --sheet: #fff; --ink: #16242d; --soft: #4d5f6b; --rule: #b7c5cd;
+      --works: #17683f; --partial: #8a4b00; --broken: #a3211a; --unknown: #4d5f6b;
+      --label: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Segoe UI", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body { background: var(--desk); color: var(--ink); font: 1rem/1.55 "Segoe UI", system-ui, sans-serif; padding: 2rem 1rem; }
+    main { background: var(--sheet); max-width: 56rem; margin: auto; padding: clamp(1.25rem, 5vw, 3.5rem); border-top: .75rem solid #ffc21a; }
+    h1, h2, h3, .status, .tally { font-family: var(--label); line-height: 1.2; }
+    h1 { font-size: clamp(2rem, 6vw, 3.25rem); font-weight: 700; max-width: 18ch; text-wrap: balance; }
+    h2 { font-size: 1.5rem; padding-bottom: .5rem; border-bottom: 2px solid var(--ink); }
+    h3 { font-size: 1.125rem; }
+    section { margin-top: 3rem; }
+    ul { list-style: none; padding: 0; }
+    a { color: #0b4f8a; }
+    a:focus-visible { outline: 3px solid #ffc21a; outline-offset: 2px; }
+    .example { background: #fff3cc; padding: .75rem 1rem; margin-bottom: 2rem; }
+    .host, .hint, .proof { color: var(--soft); }
+    .host { margin-top: 1rem; }
+    .hint { margin-top: .75rem; max-width: 65ch; }
+    .tally { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin-top: 1.75rem; font-size: 1.125rem; }
+    .tally b { font-size: 1.75rem; margin-right: .4rem; }
+
+    .item { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: .25rem 1.5rem; padding: 1.125rem 0; border-bottom: 1px solid var(--rule); break-inside: avoid; overflow-wrap: anywhere; }
+    .item > :not(.status) { grid-column: 2; }
+    .proof { font-size: .9375rem; }
+
+    /* Inventory sticker: the colour repeats what the words say, it never says it alone. */
+    .status { grid-row: 1 / span 3; align-self: start; background: var(--tone); color: #fff; font-weight: 700; padding: .5rem .75rem .5rem 1.5rem; position: relative; clip-path: polygon(.75rem 0, 100% 0, 100% 100%, .75rem 100%, 0 50%); }
+    .works { --tone: var(--works); }
+    .partial { --tone: var(--partial); }
+    .broken { --tone: var(--broken); }
+    .unknown, .not-applicable { --tone: var(--unknown); }
+    .tally > * { color: var(--tone); }
+
+    @media (max-width: 36rem) {
+      .item { grid-template-columns: minmax(0, 1fr); }
+      .item > :not(.status) { grid-column: 1; }
+      .status { grid-row: auto; justify-self: start; margin-bottom: .375rem; }
+    }
+    @media print {
+      body { background: none; padding: 0; }
+      main { max-width: none; padding: 0; border: 0; }
+      .status { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
   </style>
 </head>
 <body>
-  <h1>unwindowed report</h1>
-  <p class="example">Template only — not generated from real inventory.</p>
-  <section>
-    <h2>Host</h2>
-    <p><!-- host summary --></p>
-  </section>
-  <section>
-    <h2>Hardware matches</h2>
-    <ul><!-- hardware rows --></ul>
-  </section>
-  <section>
-    <h2>Software gaps</h2>
-    <ul><!-- software rows --></ul>
-  </section>
-  <section>
-    <h2>Suggested solutions</h2>
-    <ul><!-- solution links --></ul>
-  </section>
+  <main>
+    <p class="example">Template only. Every line below is EXAMPLE data, not generated from a real inventory.</p>
+
+    <header>
+      <!-- verdict -->
+      <h1>2 of 5 items are ready to move to Linux</h1>
+      <p class="tally">
+        <span class="works"><b>2</b>work</span>
+        <span class="partial"><b>1</b>partly works</span>
+        <span class="broken"><b>1</b>does not work</span>
+        <span class="unknown"><b>1</b>not checked yet</span>
+      </p>
+    </header>
+
+    <section>
+      <h2>Host</h2>
+      <!-- host summary -->
+      <p class="host">EXAMPLE-PC, Example CPU, Example GPU, scanned on 2026-01-01</p>
+    </section>
+
+    <!-- One row per item. The status class is the knowledge-base status:
+         works, partial, broken, unknown or not-applicable. -->
+    <section>
+      <h2>Hardware matches</h2>
+      <ul>
+        <!-- hardware rows -->
+        <li class="item">
+          <span class="status works">Works</span>
+          <h3>Example CPU</h3>
+          <p>Runs without extra steps.</p>
+          <p class="proof">Checked 2026-01-01, example source</p>
+        </li>
+        <li class="item">
+          <span class="status partial">Partly works</span>
+          <h3>Example GPU</h3>
+          <p>Needs the vendor driver before games run at full speed.</p>
+          <p class="proof">Checked 2026-01-01, example source</p>
+        </li>
+        <li class="item">
+          <span class="status unknown">Not checked yet</span>
+          <h3>Example Wi-Fi adapter</h3>
+          <p>Nobody has tested this one.</p>
+        </li>
+      </ul>
+      <p class="hint">“Not checked yet” means there is no verified entry. It does not mean the part will fail.</p>
+    </section>
+
+    <section>
+      <h2>Software gaps</h2>
+      <ul>
+        <!-- software rows -->
+        <li class="item">
+          <span class="status works">Works</span>
+          <h3>Example browser</h3>
+          <p>Has a Linux version.</p>
+          <p class="proof">Checked 2026-01-01, example source</p>
+        </li>
+        <li class="item">
+          <span class="status broken">Does not work</span>
+          <h3>Example photo editor</h3>
+          <p>No Linux version. You need a replacement before you move.</p>
+          <p class="proof">Checked 2026-01-01, example source</p>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Suggested solutions</h2>
+      <ul>
+        <!-- solution links -->
+        <li class="item">
+          <span class="status partial">Fixes GPU</span>
+          <h3><a href="../solutions/">Example driver setup</a></h3>
+          <p>Read the risks in the guide before you start.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
 </body>
 </html>
