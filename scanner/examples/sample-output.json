@@ -21,6 +21,7 @@
     {
       "Name": "Example GPU",
       "AdapterRAM": 0,
+      "MemorySizeBytes": 0,
       "DriverVersion": "0.0.0.0",
       "VideoProcessor": "Example"
     }

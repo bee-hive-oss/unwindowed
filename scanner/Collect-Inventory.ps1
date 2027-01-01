@@ -35,13 +35,35 @@ function Get-CpuInventory {
     }
 }
 
+function Get-GpuMemoryByte {
+    # AdapterRAM is a uint32 and tops out at 4 GB. The display driver keeps the
+    # real size as a 64-bit registry value. Returns null when it is missing.
+    param(
+        [Parameter(Mandatory)]
+        [AllowEmptyString()]
+        [string]$PnpDeviceId
+    )
+
+    $control = 'HKLM:\SYSTEM\CurrentControlSet'
+    $device = Get-ItemProperty -LiteralPath "$control\Enum\$PnpDeviceId" -ErrorAction SilentlyContinue
+    if (-not $device -or -not $device.PSObject.Properties['Driver']) {
+        return $null
+    }
+    $driver = Get-ItemProperty -LiteralPath "$control\Control\Class\$($device.Driver)" -ErrorAction SilentlyContinue
+    if (-not $driver -or -not $driver.PSObject.Properties['HardwareInformation.qwMemorySize']) {
+        return $null
+    }
+    $driver.'HardwareInformation.qwMemorySize' -as [uint64]
+}
+
 function Get-GpuInventory {
     Get-CimInstance -ClassName Win32_VideoController | ForEach-Object {
         [pscustomobject]@{
-            Name           = [string]$_.Name
-            AdapterRAM     = $_.AdapterRAM
-            DriverVersion  = [string]$_.DriverVersion
-            VideoProcessor = [string]$_.VideoProcessor
+            Name            = [string]$_.Name
+            AdapterRAM      = $_.AdapterRAM
+            MemorySizeBytes = Get-GpuMemoryByte -PnpDeviceId ([string]$_.PNPDeviceID)
+            DriverVersion   = [string]$_.DriverVersion
+            VideoProcessor  = [string]$_.VideoProcessor
         }
     }
 }

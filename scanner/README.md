@@ -22,7 +22,7 @@ Omitting `-OutputPath` writes `inventory-<timestamp>.json` in the current direct
 ## What it collects (v0)
 
 - CPU (name, cores, logical processors)
-- GPU(s) via CIM/WMI
+- GPU(s) via CIM/WMI; `MemorySizeBytes` is the real memory size, because `AdapterRAM` tops out at 4 GB
 - Network adapters
 - Disk drives
 - Installed applications (registry uninstall keys on Windows)
