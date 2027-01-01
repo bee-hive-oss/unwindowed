@@ -26,7 +26,7 @@ if (-not $scripts) {
 $allIssues = @()
 foreach ($script in $scripts) {
     Write-Output ("Analyzing {0}" -f $script.FullName)
-    $issues = Invoke-ScriptAnalyzer -Path $script.FullName -Severity @('Error', 'Warning')
+    $issues = Invoke-ScriptAnalyzer -Path $script.FullName -Severity @('ParseError', 'Error', 'Warning')
     if ($issues) {
         $allIssues += $issues
         $issues | ForEach-Object {
