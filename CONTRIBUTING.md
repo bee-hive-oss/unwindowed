@@ -19,7 +19,7 @@ Thanks for helping. This project only ships **verified** compatibility data and 
 
 ## Issue reports
 
-This repository has no issue forms. Open a plain issue and say which kind of report it is:
+On GitHub, use the bug report form for bugs and a blank issue for the rest. Say which kind of report it is:
 
 - Hardware report: the machine, the component, and what you observed
 - Software gap: the Windows app, the Linux alternative you tried, and what is missing

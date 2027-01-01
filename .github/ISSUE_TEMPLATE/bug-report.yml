@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Bugs in tooling or published solutions. For hardware/software compatibility, use the other forms.
+        Bugs in tooling or published solutions. For hardware/software compatibility, open a blank issue.
   - type: dropdown
     id: area
     attributes:
